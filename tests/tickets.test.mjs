@@ -57,3 +57,20 @@ test("refFromTouch turns first touch into a Ticket Tailor ref", () => {
   assert.equal(tk.refFromTouch({ utm: "(none)", ref: "(direct)" }), "website");
   assert.equal(tk.refFromTouch(null), "website");
 });
+
+test("trackingConsent is 1 only for a fresh advertising yes without GPC", () => {
+  const now = Date.UTC(2026, 10, 3);
+  const choice = (ads, at = now - 864e5, v = 1) => JSON.stringify({ v, measure: true, ads, at });
+  assert.equal(tk.trackingConsent(choice(true), false, now), "1");
+  assert.equal(tk.trackingConsent(choice(false), false, now), "0"); // declined
+  assert.equal(tk.trackingConsent(null, false, now), "0"); // no choice yet
+  assert.equal(tk.trackingConsent(choice(true), true, now), "0"); // Global Privacy Control
+  assert.equal(tk.trackingConsent(choice(true, now - 400 * 864e5), false, now), "0"); // expired
+  assert.equal(tk.trackingConsent(choice(true, now, 0), false, now), "0"); // old version
+  assert.equal(tk.trackingConsent("{oops", false, now), "0");
+});
+
+test("withParam adds to a clean or an existing query", () => {
+  assert.equal(tk.withParam("https://x.test/chk/a/", "trackingConsent", "0"), "https://x.test/chk/a/?trackingConsent=0");
+  assert.equal(tk.withParam("https://x.test/?a=1", "ref", "web"), "https://x.test/?a=1&ref=web");
+});

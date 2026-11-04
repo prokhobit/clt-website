@@ -27,6 +27,8 @@ Anything that runs on the site should match a file here.
 
 - `node --test` — unit tests for the pure helpers (`tests/`).
 - `node tools/check-tickets.mjs [--cdn] [--shots <dir>]` — staging /tickets: picker, desktop choice, deep link, phone sheet.
+- `node tools/check-checkout-consent.mjs [--cdn]` — live /tickets under each cookie choice: the checkout frame's
+  `trackingConsent` and every Meta event (event requests are blocked, so no test data reaches the pixel).
 - `node tools/check-performances.mjs [--tickets] [--cdn] [--shots <dir>]` — loads staging Home and Events in headless Chrome
   with the local `performances.js` / `clt-master.css` swapped in (or as served with `--cdn`) and prints each date row.
 

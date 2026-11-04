@@ -12,6 +12,10 @@
    · URL: /tickets?date=YYYY-MM-DD[&time=4pm] preselects; the URL follows choices.
    · The checkout gets ref=<first-touch campaign> so Ticket Tailor orders show
      which ad or site sent the buyer (first touch from clt-form-tracking).
+   · The checkout also gets trackingConsent=1|0 from the site's cookie choice, so
+     Ticket Tailor's Meta pixel follows it and its own banner stays away. Needs
+     Box office settings → Cookie consent on: otherwise later checkout steps
+     ignore the choice. A changed choice reloads an open checkout.
    Needs window.CLT_PERF (pages/shared/performances.js, site footer).
    Under Node it only exports the pure helpers (tests/tickets.test.mjs).
    ════════════════════════════════════════════════════════════════════════════ */
@@ -119,9 +123,22 @@
     return ref || "website";
   }
 
+  // Stored "clt-consent" JSON → Ticket Tailor's trackingConsent value. The same
+  // rules as clt-tracking: "1" only for a fresh advertising yes without GPC.
+  function trackingConsent(raw, gpc, now) {
+    var c;
+    try { c = JSON.parse(raw || "null"); } catch (e) { return "0"; }
+    var fresh = c && c.v === 1 && typeof c.at === "number" && now - c.at <= 365 * 864e5;
+    return fresh && c.ads === true && !gpc ? "1" : "0";
+  }
+
+  function withParam(url, name, value) {
+    return url + (url.indexOf("?") > -1 ? "&" : "?") + name + "=" + value;
+  }
+
   if (typeof module === "object" && module.exports) {
     module.exports = { buildShows: buildShows, groupShows: groupShows, bookable: bookable,
-      parseQuery: parseQuery, refFromTouch: refFromTouch };
+      parseQuery: parseQuery, refFromTouch: refFromTouch, trackingConsent: trackingConsent, withParam: withParam };
     return;
   }
 
@@ -300,9 +317,19 @@
   }
 
   // ── Checkout ───────────────────────────────────────────────────────────────
+  function consentValue() {
+    var raw = null;
+    try { raw = localStorage.getItem("clt-consent"); } catch (e) {}
+    return trackingConsent(raw, navigator.globalPrivacyControl === true, Date.now());
+  }
+
+  // Our own box office only: a partner's checkout doesn't know this parameter.
+  function boxOfficeUrl(s) {
+    return withParam(s.checkout, "trackingConsent", consentValue());
+  }
+
   function checkoutUrl(s) {
-    var u = s.override || s.checkout;
-    return u + (u.indexOf("?") > -1 ? "&" : "?") + "ref=" + encodeURIComponent(REF);
+    return withParam(s.override || boxOfficeUrl(s), "ref", encodeURIComponent(REF));
   }
 
   function label(s) {
@@ -331,7 +358,7 @@
     w.appendChild(fb);
     var sc = document.createElement("script");
     sc.src = WIDGET;
-    sc.setAttribute("data-url", s.checkout);
+    sc.setAttribute("data-url", boxOfficeUrl(s));
     sc.setAttribute("data-type", "inline");
     sc.setAttribute("data-inline-minimal", "true");
     sc.setAttribute("data-inline-show-logo", "false");
@@ -582,6 +609,19 @@
     }
   }
   if (phone.addEventListener) phone.addEventListener("change", function () { onMedia(); updateResume(); });
+
+  // A changed cookie choice reloads an open checkout: the page in its frame was
+  // loaded under the old choice.
+  var lastConsent = consentValue();
+  document.addEventListener("clt:consent", function () {
+    var value = consentValue();
+    if (value === lastConsent) return;
+    lastConsent = value;
+    if (!current || current.override) return;
+    if (newtab) newtab.href = checkoutUrl(current);
+    if (sheet && sheet.open) embed(sheetMount, current);
+    else if (!phone.matches) embed(mount, current);
+  });
 
   render();
   section.classList.add("is-hydrated");
