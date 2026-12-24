@@ -25,6 +25,10 @@ Anything that runs on the site should match a file here.
 
 ## Tests and checks
 
+- `node tools/check-publish.mjs [--live] [--known <file>] [--shots <dir>]` — **run before every publish.** Opens every page of
+  the staging site (`--live`: the real one) at four screen sizes and lists past dates, dead links, placeholder text, script
+  errors, files that don't load, sideways scrolling and a missing heading. It only looks: no form is sent and no cookie choice is
+  made. Exit code 0 = nothing new, 1 = something to fix, 2 = it could not finish. The rules are in `tools/lib/publish-rules.mjs`.
 - `node --test` — unit tests for the pure helpers (`tests/`).
 - `node tools/check-tickets.mjs [--cdn] [--shots <dir>]` — staging /tickets: picker, desktop choice, deep link, phone sheet.
 - `node tools/check-forms.mjs [--cdn]` — live /contact and /pinocchio-for-schools: fills each form as the Oct 2026 bot
