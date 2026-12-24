@@ -68,7 +68,8 @@ const H1_SHOWN = `[...document.querySelectorAll("h1")].some((e) => {
   return e.checkVisibility();
 })`;
 
-// One page at one size, in its own Chrome: a tab that is reused stops answering after about half a minute.
+// One page at one size, in its own Chrome. macOS closes a windowless Chrome after about 30 seconds unless Google Chrome is
+// allowed under System Settings > General > Login Items & Extensions > Allow in the Background.
 // Gathers first and reports last, so a retry never counts anything twice.
 async function look(path, s) {
   const chrome = await openChrome();

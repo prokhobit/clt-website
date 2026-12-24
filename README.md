@@ -11,7 +11,7 @@ Anything that runs on the site should match a file here.
 | `global/clt-core.js` | Curtain, Lenis, reveals, dialogs, lighting. Site settings → Footer code, via jsDelivr |
 | `global/clt-mainnav.js` | Inline in the Main Nav component |
 | `global/clt-form-tracking.js` | Site settings → Footer code, via jsDelivr |
-| `global/clt-form-guard.js` | Spam traps + phone/state checks for every form. Site settings → Footer code, via jsDelivr (after clt-core) |
+| `global/clt-form-guard.js` | Spam traps + phone/state checks for every form. **Built, not loaded by the site yet.** Goes in Site settings → Footer code, via jsDelivr (after clt-core) |
 
 ## Pages
 
@@ -29,7 +29,7 @@ Anything that runs on the site should match a file here.
   the staging site (`--live`: the real one) at four screen sizes and lists past dates, dead links, placeholder text, script
   errors, files that don't load, sideways scrolling and a missing heading. It only looks: no form is sent and no cookie choice is
   made. Exit code 0 = nothing new, 1 = something to fix, 2 = it could not finish. The rules are in `tools/lib/publish-rules.mjs`.
-- `node --test` — unit tests for the pure helpers (`tests/`).
+- `node --test` — unit tests for the pure helpers (`tests/`). GitHub runs them on every push (`.github/workflows/tests.yml`).
 - `node tools/check-tickets.mjs [--cdn] [--shots <dir>]` — staging /tickets: picker, desktop choice, deep link, phone sheet.
 - `node tools/check-forms.mjs [--cdn]` — live /contact and /pinocchio-for-schools: fills each form as the Oct 2026 bot
   and as a person, prints what would reach Webflow (the form endpoint is answered locally, nothing is submitted).
