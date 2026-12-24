@@ -12,7 +12,6 @@ Anything that runs on the site should match a file here.
 | `global/clt-mainnav.js` | Inline in the Main Nav component |
 | `global/clt-form-tracking.js` | Site settings → Footer code, via jsDelivr |
 | `global/clt-form-guard.js` | Spam traps + phone/state checks for every form. Site settings → Footer code, via jsDelivr (after clt-core) |
-| `global/clt-core.updated.js` | Legacy, no longer loaded anywhere; safe to delete |
 
 ## Pages
 
@@ -43,8 +42,7 @@ GitHub Pages is turned off. Possible future move: Cloudflare Pages on our own su
 
 ## Media
 
-Videos and poster images live in Webflow Assets (`cdn.prod.website-files.com`), not in this repo's hosting.
-`pages/pinocchio-for-schools/media/` keeps the source files only.
+Videos and poster images live in Webflow Assets (`cdn.prod.website-files.com`), not in this repo.
 
 ## Releasing
 
