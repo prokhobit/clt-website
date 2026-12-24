@@ -10,6 +10,7 @@ Anything that runs on the site should match a file here.
 | `global/clt-master.css` | Design system. Site settings → Head code, via jsDelivr |
 | `global/clt-core.js` | Curtain, Lenis, reveals, dialogs, lighting. Site settings → Footer code, via jsDelivr |
 | `global/clt-mainnav.js` | Inline in the Main Nav component |
+| `global/clt-mainnav-group.{css,js}` | Inline in the Main Nav component, in its own Code Embed before the main one. The "Booking / Touring" item |
 | `global/clt-form-tracking.js` | Site settings → Footer code, via jsDelivr |
 | `global/clt-form-guard.js` | Spam traps + phone/state checks for every form. **Built, not loaded by the site yet.** Goes in Site settings → Footer code, via jsDelivr (after clt-core) |
 
@@ -21,6 +22,7 @@ Anything that runs on the site should match a file here.
 | `pages/<page>/<page>.js` | That page → Before `</body>`, via jsDelivr pinned to the release tag (`.min.js`) |
 | `pages/shared/performances.js` | Site settings → Footer code, via jsDelivr (Home + Events). One CMS item per showtime, merged back into one row per date. Tickets buttons go to `/tickets` only when `window.CLT_TICKETS_URL` is set |
 | `pages/tickets/tickets.{js,css}` | /tickets → page head (CSS) and Before `</body>` (JS), via jsDelivr pinned to the release tag. Markup of its embeds: `pages/tickets/tickets.sections.html` |
+| `pages/pinocchio-tour-booking/pinocchio-tour-booking.{css,js}` | /pinocchio-tour-booking → page head (CSS) and Before `</body>` (JS), via jsDelivr pinned to the release tag |
 | `pages/about-us/about-team-cms.js` | Inline in About → Before `</body>` |
 
 ## Tests and checks

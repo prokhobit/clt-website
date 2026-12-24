@@ -1,0 +1,24 @@
+/* "Booking / Touring" menu item (second Code Embed of the Main Nav component, before the main one) */
+.clt-mainnav__group { display: flex; }
+.clt-mainnav__group-button { display: flex; background: none; font-family: inherit; cursor: pointer; }
+.clt-mainnav__group-button::after { content: ''; width: 0.42rem; height: 0.42rem; margin: -0.2rem 0 0 0.55rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.clt-mainnav__sub a { display: flex; align-items: center; min-height: 44px; color: var(--clt-linen-200); text-decoration: none; transition: color 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.clt-mainnav__sub a:hover { color: var(--clt-linen-100); background-color: rgb(245 235 220 / 0.09); }
+.clt-mainnav__sub a[aria-current='page'] { color: var(--clt-brass-100); }
+@media (min-width: 992px) {
+  .is-open .clt-mainnav__group-button::after { transform: translateY(0.2rem) rotate(225deg); }
+  .clt-mainnav__sub { position: absolute; top: calc(100% + 0.6rem); display: grid; min-width: 13rem; padding: 0.5rem; border: 1px solid var(--line-brass); border-radius: 1.1rem; background: #141216; box-shadow: 0 24px 54px rgb(0 0 0 / 0.6); opacity: 0; visibility: hidden; transform: translateY(-0.4rem); transition: opacity 0.26s ease, transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.26s; }
+  .clt-mainnav__sub::before { content: ''; position: absolute; inset: -0.8rem 0 100%; }
+  .is-open .clt-mainnav__sub { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .clt-mainnav__sub a { padding: 0 1rem; border-radius: 0.7rem; font-size: 0.95rem; }
+}
+@media (max-width: 991px) {
+  .clt-mainnav__group { display: block; }
+  .clt-mainnav__group-button { width: 100%; min-height: 0 !important; padding-bottom: 4px !important; color: var(--text-dim) !important; cursor: default; pointer-events: none; }
+  .clt-mainnav__group-button::after { display: none; }
+  .clt-mainnav .clt-mainnav__group-button.w--current { background: none; border-color: transparent; box-shadow: none; }
+  .clt-mainnav__sub a { min-height: 48px; padding: 0 12px 0 28px; border-radius: 12px; font-family: var(--font-display); font-size: 1.15rem; }
+  .clt-mainnav__sub a[aria-current='page'] { box-shadow: inset 3px 0 var(--clt-brass-100); }
+}
+@media (max-width: 991px) and (prefers-reduced-motion: no-preference) { .clt-mainnav__menu:popover-open .clt-mainnav__sub a { animation: clt-mainnav-item 0.5s cubic-bezier(0.22, 1, 0.36, 1) 240ms both; } }
+@media (prefers-reduced-motion: reduce) { .clt-mainnav__sub, .clt-mainnav__group-button::after { transition: none; } }
