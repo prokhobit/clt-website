@@ -482,7 +482,7 @@
   var sheetMeta = null;
   var resume = null;
 
-  // "Premium $65 · Standard $55 · Value $45" from the venue facts (one place to edit).
+  // "Premium $65 · Standard $45 · Value $35" from the venue facts (one place to edit).
   function priceKey() {
     var facts = document.querySelector(".tk-facts");
     var m = facts ? facts.textContent.match(/(Premium|Standard|Value|[A-Z][a-z]+)\s+\$\d+/g) : null;
