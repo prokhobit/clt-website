@@ -270,7 +270,8 @@
       if (!done || !form || wrap.__cltLead) return;
       wrap.__cltLead = true;
       new MutationObserver(function () {
-        if (getComputedStyle(done).display !== "none" && !wrap.__cltLeadSent) {
+        // data-clt-spam: clt-form-guard showed a fake success to a bot.
+        if (getComputedStyle(done).display !== "none" && !wrap.__cltLeadSent && !wrap.hasAttribute("data-clt-spam")) {
           wrap.__cltLeadSent = true;
           CLT.track("Lead", { content_name: form.getAttribute("data-name") || form.getAttribute("name") || "Form" });
         }

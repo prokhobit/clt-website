@@ -11,6 +11,7 @@ Anything that runs on the site should match a file here.
 | `global/clt-core.js` | Curtain, Lenis, reveals, dialogs, lighting. Site settings → Footer code, via jsDelivr |
 | `global/clt-mainnav.js` | Inline in the Main Nav component |
 | `global/clt-form-tracking.js` | Site settings → Footer code, via jsDelivr |
+| `global/clt-form-guard.js` | Spam traps + phone/state checks for every form. Site settings → Footer code, via jsDelivr (after clt-core) |
 | `global/clt-core.updated.js` | Legacy, no longer loaded anywhere; safe to delete |
 
 ## Pages
@@ -27,6 +28,8 @@ Anything that runs on the site should match a file here.
 
 - `node --test` — unit tests for the pure helpers (`tests/`).
 - `node tools/check-tickets.mjs [--cdn] [--shots <dir>]` — staging /tickets: picker, desktop choice, deep link, phone sheet.
+- `node tools/check-forms.mjs [--cdn]` — live /contact and /pinocchio-for-schools: fills each form as the Oct 2026 bot
+  and as a person, prints what would reach Webflow (the form endpoint is answered locally, nothing is submitted).
 - `node tools/check-checkout-consent.mjs [--cdn]` — live /tickets under each cookie choice: the checkout frame's
   `trackingConsent` and every Meta event (event requests are blocked, so no test data reaches the pixel).
 - `node tools/check-performances.mjs [--tickets] [--cdn] [--shots <dir>]` — loads staging Home and Events in headless Chrome

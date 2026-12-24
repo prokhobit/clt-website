@@ -2838,10 +2838,14 @@
           } else {
             field.setAttribute("data-state", "error");
             var err = field.querySelector(".clt-field__error, .clt-field__error-text");
-            if (err) {
-              err.textContent =
-                field.getAttribute("data-error") || input.validationMessage;
+            if (!err) {
+              // Fields built without an error slot (e.g. /contact) get one.
+              err = document.createElement("p");
+              err.className = "clt-field__error";
+              field.appendChild(err);
             }
+            err.textContent =
+              field.getAttribute("data-error") || input.validationMessage;
             bad.push(input);
           }
         });
