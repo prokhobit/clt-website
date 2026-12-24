@@ -16,7 +16,7 @@ n.querySelectorAll('a[href]').forEach(a=>{a.addEventListener('click',hide);try{c
 links.forEach((a,i)=>a.style.setProperty('--i',i+1));
 // Emblem: back to the top of the page; on Home, back to the Explore carousel. Cmd/Ctrl-click still opens Home.
 const br=n.querySelector('.clt-mainnav__brand'),home=here==='/';
-if(br){br.setAttribute('aria-label','Commonwealth Lyric Theater — '+(home?'back to Explore':'back to top'));
+if(br){br.setAttribute('aria-label','CLT Commonwealth Lyric Theater — '+(home?'back to Explore':'back to top'));
 br.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();hide();
 // Layout position (ignores reveal transforms and the section's scroll-margin): Explore lands just under the bar.
 let el=home&&document.getElementById('explore'),y=0;if(el){for(;el;el=el.offsetParent)y+=el.offsetTop;y=Math.max(0,y-(parseFloat(r.style.getPropertyValue('--clt-nav-offset'))||0))}

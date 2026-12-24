@@ -2110,7 +2110,7 @@ kbd {
 /* Badges, tags and avatars */
 .clt-badge {
   --badge-fill: color-mix(in srgb, var(--clt-linen-rgb) 4.5%, transparent);
-  --badge-text: var(--text-muted);
+  --badge-text: var(--text);
   --badge-ring: var(--line);
   --badge-glow: transparent;
   display: inline-flex;
@@ -2132,7 +2132,7 @@ kbd {
 }
 
 .clt-badge.is-brass {
-  --badge-fill: linear-gradient(180deg, var(--clt-brass-200), var(--clt-brass-400));
+  --badge-fill: linear-gradient(180deg, var(--clt-brass-200), var(--clt-brass-300));
   --badge-text: var(--clt-brass-ink);
   --badge-ring: rgb(245 227 192 / 0.6);
   --badge-glow: color-mix(in srgb, var(--clt-brass-rgb) 28%, transparent);
@@ -2424,6 +2424,10 @@ kbd {
   color: var(--clt-linen-100);
   margin: 0;
   letter-spacing: -0.012em;
+}
+
+h2.clt-panel-title {
+  line-height: var(--leading-snug);
 }
 
 .clt-panel-eyebrow {
@@ -6679,13 +6683,11 @@ a.clt-person-card:focus-visible {
   font-family: var(--font-display);
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem);
   letter-spacing: 0.02em;
-  opacity: 0.7;
   filter: saturate(0.6);
-  transition: opacity var(--dur-base) var(--ease), filter var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+  transition: filter var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
 }
 
 .clt-logo-strip__item:hover {
-  opacity: 1;
   filter: saturate(1);
   color: var(--clt-linen-200);
 }
@@ -7233,12 +7235,13 @@ a.clt-icon-disc:hover svg,
   gap: 0.75rem;
 }
 
-.clt-footer__col h4 {
+.clt-footer__col :is(h2, h3, h4) {
   margin: 0 0 0.35rem;
   font-family: var(--font-body);
   font-size: 0.7rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
+  line-height: 1.2;
   color: var(--clt-brass-300);
   font-weight: 700;
 }
@@ -7837,4 +7840,25 @@ html .clt-jumpnav.is-docked {
   html .clt-page-hero .clt-jumpnav {
     display: none;
   }
+}
+
+/* Small text on photos and lit panels: a lighter colour so it stays readable (WCAG AA) */
+.clt-page-hero .clt-eyebrow,
+.home-zoom__overlay .clt-eyebrow,
+.yap-plaque .clt-panel-eyebrow {
+  color: var(--clt-brass-100);
+}
+
+.clt-page-hero:has(> :is([data-clt-hero-media], [data-au-hero-media], [data-yap-hero-media])) .clt-eyebrow {
+  color: var(--clt-brass-50);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.7);
+}
+
+.home-show__venue .home-show__venue-link:not(:hover) {
+  color: var(--text-muted);
+}
+
+.pr-card__media .pr-card__credit {
+  color: var(--clt-linen-100);
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.86) 70%);
 }
